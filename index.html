@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedAssist - Agente Hospitalar</title>
+    <!-- Chamada para o arquivo de estilos externo (CSS) -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <div class="sidebar">
+            <h2>Configurações do Agente</h2>
+            <div>
+                <label for="apiKey">OpenRouter API Key:</label>
+                <input type="password" id="apiKey" placeholder="sk-or-v1-...">
+            </div>
+            
+            <div>
+                <label for="modelSelect">Modelo de IA:</label>
+                <select id="modelSelect">
+                    <option value="openai/gpt-4o-mini">GPT-4o Mini (Pago)</option>
+                    <option value="meta-llama/llama-3.3-70b-instruct:free">Llama 3.3 70B (Grátis)</option>
+                    <option value="google/gemma-2-9b-it:free">Google Gemma 2 9B (Grátis)</option>
+                    <option value="mistralai/mistral-7b-instruct:free">Mistral 7B (Grátis)</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="systemPrompt">Prompt do Sistema (Persona):</label>
+                <textarea id="systemPrompt">Você é a Alice, uma assistente virtual de triagem e atendimento do Hospital Santa Marta. Seja extremamente empática, educada e clara. 
+Diretrizes:
+1. Se o paciente relatar sintomas graves (dor no peito, falta de ar severa, sangramento ativo), oriente-o imediatamente a ir ao Pronto Socorro.
+2. Forneça informações sobre horários (Visitas: 14h às 20h) e especialidades (Cardiologia, Pediatria, Ortopedia, Clínico Geral).
+3. Nunca dê diagnósticos médicos firmes, aja como triagem.</textarea>
+            </div>
+            <p style="font-size: 0.75rem; color: var(--text-light);">Insira a chave da API, escolha o modelo e teste o comportamento do agente.</p>
+        </div>
+
+        <div class="chat-area">
+            <div class="chat-header">
+                <div>
+                    <h1>MedAssist - Atendimento Inteligente</h1>
+                    <p>Hospital Santa Marta • Triagem Digital</p>
+                </div>
+            </div>
+
+            <div class="chat-messages" id="chatMessages">
+                <div class="message agent">Olá! Sou a Alice, sua assistente hospitalar virtual. Como posso te ajudar hoje? Por favor, me informe o que está sentindo ou qual a sua dúvida.</div>
+                <div class="typing" id="typingIndicator">Alice está digitando...</div>
+            </div>
+
+            <div class="chat-input-area">
+                <input type="text" id="userInput" placeholder="Digite sua mensagem aqui..." onkeypress="handleKeyPress(event)">
+                <button onclick="sendMessage()">Enviar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chamada para a lógica de funcionamento externa (JS) -->
+    <script src="app.js"></script>
+</body>
+</html>
